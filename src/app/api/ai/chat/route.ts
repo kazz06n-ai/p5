@@ -15,7 +15,7 @@ export async function POST(req: Request) {
     const responseText = result.response.text()
 
     return NextResponse.json({ reply: responseText })
-  } catch (error: any) {
+  } catch (error) {
     console.error(error)
     return NextResponse.json({ error: 'Failed to communicate with AI core.' }, { status: 500 })
   }

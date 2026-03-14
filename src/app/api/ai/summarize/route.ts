@@ -14,7 +14,7 @@ export async function POST(req: Request) {
     const responseText = result.response.text()
 
     return NextResponse.json({ summary: responseText })
-  } catch (error: any) {
+  } catch (error) {
     console.error(error)
     return NextResponse.json({ error: 'Failed to generate summary.' }, { status: 500 })
   }

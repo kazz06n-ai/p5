@@ -1,6 +1,33 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-void: #040810;
+  --color-cyan-500: #38BDF8;
+  --color-cyan-glow: rgba(56, 189, 248, 0.5);
+  --color-violet-500: #818CF8;
+  --color-violet-glow: rgba(129, 140, 248, 0.5);
+  --color-surface: #0f172a;
+  
+  --background-image-star-pattern: radial-gradient(ellipse at center, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0) 70%);
+  
+  --shadow-glow-cyan: 0 0 15px rgba(56, 189, 248, 0.4);
+  --shadow-glow-violet: 0 0 15px rgba(129, 140, 248, 0.4);
+  --shadow-glow-cyan-lg: 0 0 25px rgba(56, 189, 248, 0.6);
+  --shadow-glow-violet-lg: 0 0 25px rgba(129, 140, 248, 0.6);
+  
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-float-delayed: float 4s ease-in-out 2s infinite;
+  --animate-pulse-glow: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .5; }
+  }
+}
 
 @layer base {
   :root {
@@ -11,7 +38,9 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
-    @apply antialiased overflow-x-hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 }
 
@@ -37,13 +66,23 @@
   }
 
   .hover-float {
-    @apply transition-transform duration-300 ease-out hover:-translate-y-2;
+    transition-property: transform;
+    transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+  .hover-float:hover {
+    transform: translateY(-0.5rem);
   }
 }
 
 @layer components {
   .glass-card {
-    @apply bg-surface/80 backdrop-blur-md border border-white/10 shadow-lg rounded-2xl;
+    background-color: rgba(15, 23, 42, 0.8); /* surface/80 */
+    backdrop-filter: blur(12px);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border-radius: 1rem; /* 2xl */
   }
 }
 

@@ -31,7 +31,7 @@ export default function UserDirectoryPage() {
 
   useEffect(() => {
     loadUsers()
-  }, [])
+  }, []) // eslint-disable-next-line react-hooks/exhaustive-deps
 
   const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault()
